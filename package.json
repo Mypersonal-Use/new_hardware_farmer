@@ -1,0 +1,24 @@
+{
+  "name": "esp8266-farm-guard",
+  "version": "1.0.0",
+  "description": "Smart Farm Guard System with ESP8266 + Webcam + AI",
+  "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo 'Static site - no build required'",
+    "vercel-build": "echo 'Static site - no build required'"
+  },
+  "keywords": [
+    "esp8266",
+    "farm",
+    "security",
+    "ai",
+    "webcam",
+    "vercel"
+  ],
+  "author": "Smart Farm Guard",
+  "license": "MIT"
+}

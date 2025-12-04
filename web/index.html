@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Smart Farm Guard - ESP8266 + Webcam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌱 Smart Farm Guard System</h1>
+                <p>ESP8266 + Webcam + AI Threat Detection</p>
+                <div class="status-indicator">
+                    <span class="status-dot" id="systemStatus"></span>
+                    <span class="status-text" id="statusText">Initializing...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <h2>🎮 Manual Controls</h2>
+                <div class="control-grid">
+                    <div class="control-group">
+                        <h3>Buzzer Control</h3>
+                        <div class="button-group">
+                            <button id="buzzerOn" class="btn btn-primary">🔊 Buzzer ON</button>
+                            <button id="buzzerOff" class="btn btn-secondary">🔇 Buzzer OFF</button>
+                            <button id="testBuzzer" class="btn btn-warning">🧪 Test Buzzer</button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h3>Webcam Control</h3>
+                        <div class="button-group">
+                            <button id="startCamera" class="btn btn-success">📷 Start Camera</button>
+                            <button id="capturePhoto" class="btn btn-info">📸 Capture Photo</button>
+                            <button id="stopCamera" class="btn btn-danger">⏹️ Stop Camera</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Feed Section -->
+            <section class="live-feed">
+                <h2>📹 Live Webcam Feed</h2>
+                <div class="camera-container">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <canvas id="photoCanvas" style="display: none;"></canvas>
+                    <div class="camera-overlay">
+                        <div class="camera-status" id="cameraStatus">Camera not started</div>
+                        <div class="capture-info">
+                            <span id="photoCount">Photos: 0</span>
+                            <span id="lastCapture">Last: Never</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motion Alerts -->
+            <section class="motion-alerts">
+                <h2>🚨 Motion Detection Alerts</h2>
+                <div class="alerts-container">
+                    <div class="alert-summary">
+                        <div class="alert-stat">
+                            <span class="stat-number" id="totalAlerts">0</span>
+                            <span class="stat-label">Total Alerts</span>
+                        </div>
+                        <div class="alert-stat">
+                            <span class="stat-number" id="lastAlert">-</span>
+                            <span class="stat-label">Last Alert</span>
+                        </div>
+                        <div class="alert-stat">
+                            <span class="stat-number" id="pendingPhotos">0</span>
+                            <span class="stat-label">Pending Photos</span>
+                        </div>
+                    </div>
+                    <div class="alerts-list" id="alertsList">
+                        <div class="no-alerts">No motion alerts yet</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Results -->
+            <section class="ai-results">
+                <h2>🤖 AI Threat Analysis</h2>
+                <div class="results-container">
+                    <div class="results-summary">
+                        <div class="result-stat">
+                            <span class="stat-number" id="totalPhotos">0</span>
+                            <span class="stat-label">Photos Processed</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-number" id="threatsDetected">0</span>
+                            <span class="stat-label">Threats Detected</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-number" id="lastAnalysis">-</span>
+                            <span class="stat-label">Last Analysis</span>
+                        </div>
+                    </div>
+                    <div class="results-list" id="resultsList">
+                        <div class="no-results">No AI analysis results yet</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Logs -->
+            <section class="system-logs">
+                <h2>📋 System Activity Log</h2>
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <button id="clearLogs" class="btn btn-small">Clear Logs</button>
+                        <span class="logs-count">Logs: <span id="logsCount">0</span></span>
+                    </div>
+                    <div class="logs-list" id="logsList">
+                        <div class="no-logs">No system activity yet</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Smart Farm Guard System | ESP8266 + Webcam + AI</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-message" id="toastMessage"></span>
+            <button class="toast-close" id="toastClose">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
